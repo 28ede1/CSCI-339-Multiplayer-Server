@@ -1,4 +1,1 @@
-cffi==2.1.1
-pycparser==3.12
-raylib==6.2.0.0
-setuptools==84.2.1
+pygame-ce==2.5.8

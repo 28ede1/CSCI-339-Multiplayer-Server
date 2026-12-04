@@ -5,17 +5,20 @@ A game with a distributed multiplayer component, built with Python and the Rayli
 ## Prerequisites
 
 - Python 3
-- Git
-- macOS (developed on macOS, Raylib installation may vary based on OS)
 
 ## Setup (macOS)
 
-```bash
-bash setup.sh
-```
+### Create a virtual environment, then activate
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+
+### Install dependencies
+
 
 ## Running the Game
 
-source .venv/bin/activate
+python main.py
 
 The setup script automatically creates a virtual environment and installs all required dependencies.
