@@ -4,7 +4,7 @@ A simple multiplayer game built to explore how multiple computers communicate in
 
 ## Prerequisites
 
-- Python 3
+- Python 3.10 or newer
 
 ## Setup
 
