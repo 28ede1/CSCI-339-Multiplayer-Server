@@ -1,26 +1,19 @@
 # CSCI-339-Multiplayer-Server
 
-A game with a distributed multiplayer component, built with Python and the Raylib graphics libray.
+A simple multiplayer game built to explore how multiple computers communicate in real time.
 
 ## Prerequisites
 
 - Python 3
 
-## Setup (macOS)
+## Setup
 
-### Create a virtual environment, then activate
+- (recommended) create a virtual environment to install dependencies 
+- python -m pip install -r requirements.txt
 
-python3 -m venv .venv
-source .venv/bin/activate
+## Running the game
 
-
-### Install dependencies
-
-
-## Running the Game
-
-### to get host ip address
-type in terminal --> ipconfig getifaddr en0
-python main.py
-
-The setup script automatically creates a virtual environment and installs all required dependencies.
+- If dependencies were installed in a virtual environment, activate first and proceed
+- On one computer, run 'python game_server.py' in a terminal
+- On another computer, run 'python player_client <server_ip> <player_name>'
+- replace <server_ip> with the ip address of the computer the server is running on, an replace <player_name> with a name for that player

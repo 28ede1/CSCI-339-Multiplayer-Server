@@ -11,11 +11,9 @@ import pygame
 host = sys.argv[1]
 name = f"http://{host}:8888"
 
-clientname = sys.argv[2]
+player_name = sys.argv[2]
 
 server = xmlrpc.client.ServerProxy(name)
 
-answer = server.gameserver.StartServer()
-
-game = Game(server, clientname)
+game = Game(server, player_name)
 game.run()

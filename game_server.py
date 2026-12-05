@@ -10,12 +10,12 @@ class GameServer:
     def __init__(self):
         self.gamestate = {}
 
-    def StartServer(self):
-        return "Game initialized"
-
     def AddPlayer(self, name, player):
+        if name in self.gamestate:
+            return False
+
         self.gamestate[name] = player
-        return "Player Joined"
+        return True
 
     def UpdateServerState(self, name, xcord, ycord):
         self.gamestate[name]["x"] = xcord
@@ -30,7 +30,6 @@ server = SimpleXMLRPCServer(("", 8888),
                             logRequests=False)
 
 gameserver = GameServer()   
-server.register_function(gameserver.StartServer, "gameserver.StartServer")
 server.register_function(gameserver.UpdateServerState, "gameserver.UpdateServerState")
 server.register_function(gameserver.GetClientState, "gameserver.GetClientState")
 server.register_function(gameserver.AddPlayer, "gameserver.AddPlayer")
