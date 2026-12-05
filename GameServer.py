@@ -20,7 +20,7 @@ class GameServer:
     def UpdateServerState(self, name, xcord, ycord):
         self.gamestate[name]["x"] = xcord
         self.gamestate[name]["y"]= ycord
-        return "Updated position"
+        return self.gamestate
 
     def GetClientState(self):
         return self.gamestate
