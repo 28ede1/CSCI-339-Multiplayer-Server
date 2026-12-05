@@ -32,6 +32,23 @@ class Game:
                 self.running = False
 
     def handle_input(self):
+
+        # Demo mode: follow the edges clockwise.
+        if self.player_name == "Demo":
+            x = self.player.x
+            y = self.player.y
+            right_edge = self.width - self.player.size
+            bottom_edge = self.height - self.player.size
+
+            if x >= right_edge and y < bottom_edge:
+                return pygame.Vector2(0, 1)    # Down the right edge
+            if y >= bottom_edge and x > 0:
+                return pygame.Vector2(-1, 0)   # Left along the bottom
+            if x <= 0 and y > 0:
+                return pygame.Vector2(0, -1)   # Up the left edge
+            return pygame.Vector2(1, 0)        # Right toward the right edge
+
+
         keys = pygame.key.get_pressed()
 
         dx = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
