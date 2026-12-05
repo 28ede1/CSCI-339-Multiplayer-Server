@@ -1,6 +1,7 @@
 # based off server-stateful.py
 from xmlrpc.server import SimpleXMLRPCServer, SimpleXMLRPCRequestHandler
 from player import Player
+import random
 
 class AnyPathHandler(SimpleXMLRPCRequestHandler):
     # accept any URL path, like Apache's WebServer
@@ -14,6 +15,7 @@ class GameServer:
         if name in self.gamestate:
             return False
 
+        player["color"] = [random.randint(0, 255) for _ in range(3)]
         self.gamestate[name] = player
         return True
 

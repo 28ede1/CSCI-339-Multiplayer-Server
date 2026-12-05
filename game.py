@@ -60,7 +60,7 @@ class Game:
         for player in self.players_dict_by_name.values():
             pygame.draw.rect(
                 self.screen,
-                (70, 150, 255),
+                player["color"],
                 (
                     int(player["x"]),
                     int(player["y"]),
