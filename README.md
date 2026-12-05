@@ -19,6 +19,8 @@ source .venv/bin/activate
 
 ## Running the Game
 
+### to get host ip address
+type in terminal --> ipconfig getifaddr en0
 python main.py
 
 The setup script automatically creates a virtual environment and installs all required dependencies.

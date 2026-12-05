@@ -4,8 +4,12 @@ from player import Player
 
 
 class Game:
-    def __init__(self, width=800, height=600):
+    def __init__(self,  server, clientName, width=800, height=600):
+
         pygame.init()
+
+        self.server = server
+        self.clientName = clientName
 
         self.width = width
         self.height = height
@@ -15,8 +19,9 @@ class Game:
 
         self.clock = pygame.time.Clock()
         self.running = True
-
+        
         self.player = Player(width / 2 - 20, height / 2 - 20)
+        self.server.gameserver.AddPlayer(clientName, self.player)
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -41,21 +46,25 @@ class Game:
 
         self.player.move(direction.x, direction.y, dt)
         self.player.constrain(self.width, self.height)
+        self.server.gameserver.UpdateServerState(self.clientName, self.player.x, self.player.y)
 
     def render(self):
 
         self.screen.fill((255, 255, 255))
+        player_dict = self.server.gameserver.GetClientState()
 
-        pygame.draw.rect(
-            self.screen,
-            (70, 150, 255),
-            (
-                int(self.player.x),
-                int(self.player.y),
-                self.player.size,
-                self.player.size
+        for connectedClient in player_dict:
+            player = player_dict[connectedClient]
+            pygame.draw.rect(
+                self.screen,
+                (70, 150, 255),
+                (
+                    int(player["x"]),
+                    int(player["y"]),
+                    player["size"],
+                    player["size"]
+                )
             )
-        )
 
         # updates entire display with completed frame
         pygame.display.flip()
