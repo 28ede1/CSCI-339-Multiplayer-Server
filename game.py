@@ -51,20 +51,35 @@ class Game:
     def render(self):
 
         self.screen.fill((255, 255, 255))
+
+
+
+        pygame.draw.rect(
+            self.screen,
+            (70, 150, 255),
+            (
+                int(self.player.x),
+                int(self.player.y),
+                self.player.size,
+                self.player.size
+            )
+        )
+
         player_dict = self.server.gameserver.GetClientState()
 
         for connectedClient in player_dict:
-            player = player_dict[connectedClient]
-            pygame.draw.rect(
-                self.screen,
-                (70, 150, 255),
-                (
-                    int(player["x"]),
-                    int(player["y"]),
-                    player["size"],
-                    player["size"]
+            if connectedClient != self.clientName:
+                player = player_dict[connectedClient]
+                pygame.draw.rect(
+                    self.screen,
+                    (70, 150, 255),
+                    (
+                        int(player["x"]),
+                        int(player["y"]),
+                        player["size"],
+                        player["size"]
+                    )
                 )
-            )
 
         # updates entire display with completed frame
         pygame.display.flip()
